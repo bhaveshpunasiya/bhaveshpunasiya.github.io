@@ -9,23 +9,22 @@
     <title>Bhavesh Punasiya | Mobile App Developer</title>
 
     <meta name="description" content="Official website of Bhavesh Punasiya, mobile app developer and creator of Expense Tracker: Money Flow. Discover a simple offline expense and income manager.">
-
     <meta name="keywords" content="Bhavesh Punasiya, Mobile App Developer, React Native Developer, Expense Tracker, Money Flow, Income Tracker, Expense Manager">
-
     <meta name="author" content="Bhavesh Punasiya">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0D0D0D">
 
     <meta property="og:title" content="Bhavesh Punasiya | Mobile App Developer">
-    <meta property="og:description" content="Discover Expense Tracker: Money Flow, a simple and private offline money manager.">
+    <meta property="og:description" content="Discover Expense Tracker: Money Flow, a simple offline money manager.">
     <meta property="og:type" content="website">
 
     <link rel="canonical" href="https://bhaveshpunasiya.github.io/">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
 
@@ -40,7 +39,6 @@
             --surface: #161616;
             --surface-muted: #1F1F1F;
             --surface-elevated: #262626;
-
             --border: #262626;
 
             --text: #FFFFFF;
@@ -52,7 +50,7 @@
             --income: #34D399;
             --expense: #F87171;
 
-            --header-bg: rgba(13, 13, 13, 0.88);
+            --header-bg: rgba(13, 13, 13, 0.90);
             --shadow: rgba(0, 0, 0, 0.25);
         }
 
@@ -63,7 +61,6 @@
             --surface: #FFFFFF;
             --surface-muted: #F4F4F5;
             --surface-elevated: #EAEAEA;
-
             --border: #E5E5E5;
 
             --text: #111111;
@@ -75,13 +72,13 @@
             --income: #059669;
             --expense: #DC2626;
 
-            --header-bg: rgba(255, 255, 255, 0.90);
+            --header-bg: rgba(255, 255, 255, 0.92);
             --shadow: rgba(0, 0, 0, 0.06);
         }
 
 
         /* =========================
-           RESET
+           RESET & BASE
         ========================= */
 
         * {
@@ -122,6 +119,13 @@
             padding: 85px 0;
         }
 
+        [data-lucide] {
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
+            flex-shrink: 0;
+        }
+
 
         /* =========================
            NAVIGATION
@@ -160,13 +164,13 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 28px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 28px;
         }
 
         .nav-links a {
@@ -195,13 +199,13 @@
             color: var(--text);
 
             cursor: pointer;
-            font-size: 18px;
-            transition: 0.2s;
+            transition: all 0.25s;
         }
 
         .theme-toggle:hover {
             border-color: var(--accent);
             color: var(--accent);
+            transform: rotate(12deg);
         }
 
 
@@ -213,11 +217,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
+            gap: 10px;
 
-            padding: 13px 23px;
+            min-height: 46px;
+            padding: 12px 23px;
 
-            border-radius: 9px;
+            border-radius: 10px;
             font-size: 13px;
             font-weight: 700;
 
@@ -225,16 +230,24 @@
             cursor: pointer;
         }
 
+        .btn [data-lucide] {
+            width: 17px;
+            height: 17px;
+        }
+
         .btn-primary {
             background: var(--accent);
             color: #FFFFFF;
             border: 1px solid var(--accent);
+
+            box-shadow: 0 4px 14px rgba(30, 144, 255, 0.12);
         }
 
         .btn-primary:hover {
             background: var(--accent-hover);
             border-color: var(--accent-hover);
             transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(30, 144, 255, 0.22);
         }
 
         .btn-secondary {
@@ -246,11 +259,12 @@
         .btn-secondary:hover {
             border-color: var(--accent);
             color: var(--accent);
+            transform: translateY(-2px);
         }
 
 
         /* =========================
-           HERO SECTION
+           HERO
         ========================= */
 
         .hero {
@@ -285,7 +299,6 @@
 
             color: var(--accent);
             background: rgba(30, 144, 255, 0.10);
-
             border: 1px solid rgba(30, 144, 255, 0.25);
 
             font-size: 11px;
@@ -329,7 +342,6 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 13px;
-
             margin-top: 35px;
         }
 
@@ -350,11 +362,13 @@
         }
 
         .section-label {
+            display: inline-block;
             color: var(--accent);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.8px;
             text-transform: uppercase;
+            margin-bottom: 5px;
         }
 
         .section-heading h2 {
@@ -372,7 +386,7 @@
 
 
         /* =========================
-           ABOUT SECTION
+           ABOUT
         ========================= */
 
         .about-card {
@@ -381,10 +395,16 @@
 
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 18px;
 
             padding: 38px;
             text-align: center;
+
+            transition: border-color 0.25s;
+        }
+
+        .about-card:hover {
+            border-color: rgba(30, 144, 255, 0.35);
         }
 
         .about-card p {
@@ -395,16 +415,21 @@
 
 
         /* =========================
-           APPLICATION SECTION
+           APPLICATION CARD
         ========================= */
 
         .app-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 20px;
-
             overflow: hidden;
+
             box-shadow: 0 15px 50px var(--shadow);
+            transition: border-color 0.25s;
+        }
+
+        .app-card:hover {
+            border-color: rgba(30, 144, 255, 0.35);
         }
 
         .app-card-top {
@@ -420,7 +445,6 @@
         .app-icon {
             width: 82px;
             height: 82px;
-
             border-radius: 19px;
 
             background: var(--surface-muted);
@@ -432,6 +456,13 @@
 
             font-size: 36px;
             flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .app-title h3 {
@@ -474,38 +505,45 @@
             align-items: center;
             gap: 12px;
 
-            padding: 16px;
+            min-height: 58px;
+            padding: 14px 16px;
 
             background: var(--surface-muted);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 11px;
 
             color: var(--text);
             font-size: 12px;
             font-weight: 500;
 
-            transition: border-color 0.2s;
+            transition: all 0.25s;
         }
 
         .feature:hover {
+            background: var(--surface-elevated);
             border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .feature-icon {
-            width: 25px;
-            height: 25px;
+            width: 30px;
+            height: 30px;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            border-radius: 7px;
+            border-radius: 8px;
 
             background: rgba(30, 144, 255, 0.12);
             color: var(--accent);
 
-            font-size: 13px;
             flex-shrink: 0;
+        }
+
+        .feature-icon [data-lucide] {
+            width: 16px;
+            height: 16px;
         }
 
         .app-footer {
@@ -531,7 +569,7 @@
 
 
         /* =========================
-           APP HIGHLIGHTS
+           HIGHLIGHTS
         ========================= */
 
         .highlights {
@@ -544,14 +582,46 @@
         .highlight-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 25px;
+            border-radius: 15px;
+            padding: 27px 22px;
             text-align: center;
+
+            transition: all 0.25s;
         }
 
-        .highlight-card .highlight-icon {
-            font-size: 24px;
-            margin-bottom: 12px;
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .highlight-icon {
+            width: 46px;
+            height: 46px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+            background: rgba(30, 144, 255, 0.10);
+            color: var(--accent);
+        }
+
+        .highlight-icon.income {
+            color: var(--income);
+            background: rgba(52, 211, 153, 0.10);
+        }
+
+        .highlight-icon.expense {
+            color: var(--expense);
+            background: rgba(248, 113, 113, 0.10);
+        }
+
+        .highlight-icon [data-lucide] {
+            width: 22px;
+            height: 22px;
         }
 
         .highlight-card h3 {
@@ -571,11 +641,10 @@
 
         .contact-card {
             text-align: center;
-
             padding: 55px 25px;
 
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 20px;
 
             background:
                 radial-gradient(
@@ -638,7 +707,7 @@
 
 
         /* =========================
-           RESPONSIVE DESIGN
+           RESPONSIVE
         ========================= */
 
         @media (max-width: 768px) {
@@ -705,9 +774,8 @@
             }
 
             .theme-toggle {
-                width: 34px;
-                height: 34px;
-                font-size: 15px;
+                width: 35px;
+                height: 35px;
             }
 
             .hero h1 {
@@ -727,8 +795,12 @@
             }
 
             .app-card-top {
-                align-items: center;
                 gap: 15px;
+                padding: 22px;
+            }
+
+            .app-card-body {
+                padding: 22px;
             }
 
             .app-icon {
@@ -769,12 +841,24 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
 
     <nav class="navbar">
 
@@ -795,9 +879,11 @@
                 <button
                     class="theme-toggle"
                     id="themeToggle"
-                    aria-label="Switch color theme"
+                    aria-label="Switch theme"
                     title="Switch theme">
-                    ☀
+
+                    <i data-lucide="sun"></i>
+
                 </button>
 
             </div>
@@ -807,7 +893,9 @@
     </nav>
 
 
-    <!-- HERO -->
+    <!-- =========================
+         HERO
+    ========================= -->
 
     <header class="hero">
 
@@ -831,10 +919,12 @@
             <div class="hero-buttons">
 
                 <a href="#apps" class="btn btn-primary">
-                    Explore My App <span>→</span>
+                    Explore My App
+                    <i data-lucide="arrow-up-right"></i>
                 </a>
 
                 <a href="#about" class="btn btn-secondary">
+                    <i data-lucide="user-round"></i>
                     About Me
                 </a>
 
@@ -851,7 +941,9 @@
 
     <main>
 
-        <!-- ABOUT -->
+        <!-- =========================
+             ABOUT
+        ========================= -->
 
         <section class="section" id="about">
 
@@ -859,9 +951,7 @@
 
                 <div class="section-heading">
 
-                    <span class="section-label">
-                        ABOUT ME
-                    </span>
+                    <span class="section-label">ABOUT ME</span>
 
                     <h2>Behind the Applications</h2>
 
@@ -892,7 +982,9 @@
         </section>
 
 
-        <!-- APPLICATIONS -->
+        <!-- =========================
+             MY APPLICATIONS
+        ========================= -->
 
         <section class="section" id="apps">
 
@@ -900,9 +992,7 @@
 
                 <div class="section-heading">
 
-                    <span class="section-label">
-                        MY APPLICATIONS
-                    </span>
+                    <span class="section-label">MY APPLICATIONS</span>
 
                     <h2>Featured Application</h2>
 
@@ -917,15 +1007,18 @@
 
                     <div class="app-card-top">
 
-                        <div class="app-icon" aria-hidden="true">
-                            💰
+                        <!-- Replace emoji with app-icon.png when available -->
+
+                        <div class="app-icon">
+                            <img
+                                src="app-icon.png"
+                                alt="Expense Tracker Money Flow app icon"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<i data-lucide=&quot;wallet&quot;></i>'; lucide.createIcons();">
                         </div>
 
                         <div class="app-title">
 
-                            <h3>
-                                Expense Tracker: Money Flow
-                            </h3>
+                            <h3>Expense Tracker: Money Flow</h3>
 
                             <p>
                                 Personal Finance Management
@@ -960,42 +1053,58 @@
                         <div class="features-grid">
 
                             <div class="feature">
-                                <span class="feature-icon">↗</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="trending-up"></i>
+                                </span>
                                 Daily Income & Expense Tracking
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">▤</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="calendar-days"></i>
+                                </span>
                                 Daily, Monthly & Yearly Views
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">↓</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="file-chart-column"></i>
+                                </span>
                                 PDF Report Downloads
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">₹</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="wallet"></i>
+                                </span>
                                 Multiple Currency Options
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">文</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="languages"></i>
+                                </span>
                                 Multiple Language Options
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">◐</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="sun-moon"></i>
+                                </span>
                                 Dark, Light & System Themes
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">⌑</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="shield-check"></i>
+                                </span>
                                 App Lock Protection
                             </div>
 
                             <div class="feature">
-                                <span class="feature-icon">✓</span>
+                                <span class="feature-icon">
+                                    <i data-lucide="wifi-off"></i>
+                                </span>
                                 Offline Money Management
                             </div>
 
@@ -1016,7 +1125,9 @@
                                     rel="noopener noreferrer"
                                     class="btn btn-primary">
 
-                                    Get it on Google Play →
+                                    <i data-lucide="download"></i>
+                                    Get it on Google Play
+
                                 </a>
 
                                 <a
@@ -1025,7 +1136,9 @@
                                     rel="noopener noreferrer"
                                     class="btn btn-secondary">
 
+                                    <i data-lucide="shield-check"></i>
                                     Privacy Policy
+
                                 </a>
 
                             </div>
@@ -1037,14 +1150,14 @@
                 </article>
 
 
-                <!-- HIGHLIGHTS -->
+                <!-- APP HIGHLIGHTS -->
 
                 <div class="highlights">
 
                     <div class="highlight-card">
 
-                        <div class="highlight-icon">
-                            <span style="color:var(--income)">↗</span>
+                        <div class="highlight-icon income">
+                            <i data-lucide="trending-up"></i>
                         </div>
 
                         <h3>Income Tracking</h3>
@@ -1059,8 +1172,8 @@
 
                     <div class="highlight-card">
 
-                        <div class="highlight-icon">
-                            <span style="color:var(--expense)">↘</span>
+                        <div class="highlight-icon expense">
+                            <i data-lucide="trending-down"></i>
                         </div>
 
                         <h3>Expense Management</h3>
@@ -1076,7 +1189,7 @@
                     <div class="highlight-card">
 
                         <div class="highlight-icon">
-                            <span style="color:var(--accent)">⌑</span>
+                            <i data-lucide="shield-check"></i>
                         </div>
 
                         <h3>Privacy Focused</h3>
@@ -1095,7 +1208,9 @@
         </section>
 
 
-        <!-- CONTACT -->
+        <!-- =========================
+             CONTACT
+        ========================= -->
 
         <section class="section" id="contact">
 
@@ -1103,9 +1218,7 @@
 
                 <div class="contact-card">
 
-                    <span class="section-label">
-                        GET IN TOUCH
-                    </span>
+                    <span class="section-label">GET IN TOUCH</span>
 
                     <h2>Thank You for Visiting!</h2>
 
@@ -1121,7 +1234,9 @@
                         rel="noopener noreferrer"
                         class="btn btn-primary">
 
-                        Explore Expense Tracker →
+                        <i data-lucide="external-link"></i>
+                        Explore Expense Tracker
+
                     </a>
 
                 </div>
@@ -1133,7 +1248,9 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =========================
+         FOOTER
+    ========================= -->
 
     <footer>
 
@@ -1167,9 +1284,18 @@
     </footer>
 
 
-    <!-- THEME SWITCHER -->
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
 
     <script>
+
+        // Initialize Lucide icons
+
+        lucide.createIcons();
+
+
+        // Theme switcher
 
         const themeToggle = document.getElementById("themeToggle");
         const html = document.documentElement;
@@ -1178,8 +1304,10 @@
 
             html.setAttribute("data-theme", theme);
 
-            themeToggle.textContent =
-                theme === "dark" ? "☀" : "☾";
+            themeToggle.innerHTML =
+                theme === "dark"
+                    ? '<i data-lucide="sun"></i>'
+                    : '<i data-lucide="moon"></i>';
 
             themeToggle.setAttribute(
                 "aria-label",
@@ -1197,7 +1325,15 @@
                 theme === "dark" ? "#0D0D0D" : "#FFFFFF"
             );
 
+            lucide.createIcons();
+
         }
+
+
+        // Dark mode is the default
+
+        updateTheme("dark");
+
 
         themeToggle.addEventListener("click", function () {
 
@@ -1210,11 +1346,6 @@
             updateTheme(newTheme);
 
         });
-
-
-        // Default theme: Dark
-
-        updateTheme("dark");
 
 
         // Dynamic copyright year
